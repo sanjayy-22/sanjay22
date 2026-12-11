@@ -1,0 +1,177 @@
+---
+import { AUTHOR_IMAGE, AUTHOR_NAME, products, socialLinks } from "@data/index";
+import SiteLayout from "@layouts/site-layout.astro";
+import { absoluteUrl, profilePageJsonLd } from "@utils/seo";
+
+const currentProjects = products;
+
+const pageUrl = absoluteUrl("/me");
+const pageTitle = "About Sanjay S";
+const pageDescription =
+	"I'm Sanjay, an AI engineer. I build machine-learning products and interfaces where AI meets 3D and accessibility.";
+const jsonLd = profilePageJsonLd({
+	url: pageUrl,
+	name: `${AUTHOR_NAME}, about`,
+	description: pageDescription,
+	imageOrigin: Astro.url,
+});
+
+const link = "underline decoration-(--ds-gray-500) underline-offset-3";
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
+	<article class='me mx-auto w-full max-w-[620px]'>
+		<div class='mb-10 flex items-center gap-5'>
+			<div class='group relative shrink-0'>
+				<img
+					id='headshot-image'
+					src={AUTHOR_IMAGE}
+					alt='Sanjay S headshot'
+					width='88'
+					height='88'
+					fetchpriority='high'
+					decoding='async'
+					class='size-[88px] rounded-full object-cover transition-opacity duration-300 group-hover:opacity-75'
+				/>
+				<button
+					id='download-headshot'
+					type='button'
+					aria-label='Download headshot'
+					class='absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-black/60 text-[13px] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100'>
+					Download
+				</button>
+			</div>
+			<div>
+				<h1 class='text-[clamp(36px,5vw,52px)] leading-[1.05] font-medium tracking-[-0.035em] text-balance'>
+					Sanjay S
+				</h1>
+				<p class='dim mt-2'>AI engineer</p>
+			</div>
+		</div>
+
+		<section>
+			<div class='me-head'>
+				<h2>Bio</h2>
+				<button type='button' class='dim cursor-pointer' data-copy-target='bio-text'>Copy</button>
+			</div>
+			<div id='bio-text'>
+				<p>
+					I'm an AI engineer. I build machine-learning products and interfaces, from 3D AI tutors to accessibility tools that help people communicate and move through the world.
+				</p>
+			</div>
+		</section>
+
+		<section>
+			<div class='me-head'>
+				<h2>The longer version</h2>
+				<button type='button' class='dim cursor-pointer' data-copy-target='extended-bio-text'>Copy</button>
+			</div>
+			<div id='extended-bio-text'>
+				<p>
+					I spend most of my time training and shipping machine learning, then wiring it into interfaces people can actually use.
+				</p>
+				<p>
+					My favourite projects sit at the intersection of AI, 3D and accessibility. I like taking an idea from a notebook all the way to something you can open in a browser.
+				</p>
+				<p>
+					What I care about is making the model useful. The demo is the easy part. The interface, the latency and the edge cases are where the real work lives.
+				</p>
+				<p>
+					When I'm not building, I'm sharing what I learn and hacking on <a class={link} href='https://github.com/sanjayy-22/' target='_blank' rel='me noopener noreferrer'>open source</a>.
+				</p>
+				<p>
+					Right now I'm working on{' '}
+					{
+						currentProjects.map((project, index) => (
+							<>
+								{index > 0 && (index === currentProjects.length - 1 ? ' and ' : ', ')}
+								<a class={link} href={project.url} target='_blank' rel='noopener noreferrer'>
+									{project.name}
+								</a>
+							</>
+						))
+					}. And I'm always tinkering with something new.
+				</p>
+			</div>
+		</section>
+
+		<section>
+			<div class='me-head'><h2>Say hi</h2></div>
+			<p>
+				Want to chat? <a class={link} href='mailto:sanjai462004@gmail.com?subject=Let%27s%20Connect&body=Hi%20Sanjay,%0D%0A%0D%0AI%20would%20like%20to%20talk%20about%20a%20project%20with%20you.%0D%0A%0D%0ABest%20regards,%0D%0A%5BYour%20Name%5D'>drop me a line</a>
+				or <a class={link} href='https://www.linkedin.com/in/sanjay-s-61a344217/' target='_blank' rel='me noopener noreferrer'>connect on LinkedIn</a>.
+			</p>
+		</section>
+
+		<nav class='mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-(--ds-gray-100) pt-5'>
+			{
+				socialLinks.map((s) => (
+					<a
+						class='dim'
+						href={s.url}
+						rel={s.me ? 'me noopener noreferrer' : undefined}
+						target={s.url.startsWith('mailto:') ? undefined : '_blank'}>
+						{s.name}
+					</a>
+				))
+			}
+		</nav>
+	</article>
+</SiteLayout>
+
+<style>
+	.me section + section {
+		margin-top: 40px;
+	}
+
+	.me-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 14px;
+	}
+
+	.me p + p {
+		margin-top: 22px;
+	}
+</style>
+
+<script>
+	const button = document.getElementById("download-headshot");
+	const image = document.getElementById("headshot-image");
+
+	if (button && image instanceof HTMLImageElement) {
+		button.addEventListener("click", async () => {
+			try {
+				const blob = await (await fetch(image.src)).blob();
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement("a");
+				a.href = url;
+				a.download = "sanjay-s-headshot.png";
+				document.body.appendChild(a);
+				a.click();
+				a.remove();
+				URL.revokeObjectURL(url);
+			} catch {
+				window.open(image.src, "_blank");
+			}
+		});
+	}
+
+	for (const btn of document.querySelectorAll<HTMLElement>("[data-copy-target]")) {
+		btn.addEventListener("click", async () => {
+			const container = document.getElementById(btn.dataset.copyTarget ?? "");
+			if (!container) return;
+			const text = Array.from(container.querySelectorAll("p"))
+				.map((p) => p.textContent?.replace(/\s+/g, " ").trim())
+				.filter(Boolean)
+				.join("\n\n");
+			await navigator.clipboard.writeText(text);
+			btn.textContent = "Copied ✓";
+			setTimeout(() => {
+				btn.textContent = "Copy";
+			}, 1400);
+		});
+	}
+</script>

@@ -1,0 +1,12 @@
+---
+import EndCTA from "./end-cta.astro";
+
+interface Props {
+	xHandle: string;
+	label: string;
+}
+
+const { xHandle, label }: Props = Astro.props;
+---
+
+<EndCTA title={label} cta_label={`@${xHandle}`} link={`https://x.com/${xHandle}`} />

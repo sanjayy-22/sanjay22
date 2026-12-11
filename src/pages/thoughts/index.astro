@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import { ThoughtsItem } from "@components/cards";
+import SiteLayout from "@layouts/site-layout.astro";
+
+const thoughts = (await getCollection("thought")).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<SiteLayout
+	title='thoughts'
+	description='short notes from sanjay s on ai, machine learning, design, tools and building.'
+	section='thoughts'>
+	<h1 class='sr-only'>Thoughts</h1>
+	<div class='mx-auto grid w-full max-w-[600px] gap-7 pt-1'>
+		{thoughts.length === 0 ? (
+			<p class='dim'>No thoughts yet. Short notes will show up here.</p>
+		) : (
+			thoughts.map((thought, i) => (
+				<ThoughtsItem
+					category={thought.data.category}
+					content={thought.data.description}
+					pubDate={thought.data.pubDate}
+					slug={thought.id}
+					index={i}
+				/>
+			))
+		)}
+	</div>
+</SiteLayout>

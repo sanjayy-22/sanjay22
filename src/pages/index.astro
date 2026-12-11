@@ -1,0 +1,12 @@
+---
+import Poster from "@components/site/poster.astro";
+import { SITE_DESCRIPTION, works } from "@data/index";
+import SiteLayout from "@layouts/site-layout.astro";
+---
+
+<SiteLayout title='Sanjay S, AI engineer' description={SITE_DESCRIPTION}>
+	<h1 class='sr-only'>Sanjay S, AI engineer building machine-learning products and interfaces</h1>
+	<div class='grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-[repeat(auto-fill,248px)] sm:gap-[30px]'>
+		{works.map((work, i) => <Poster {...work} seed={i + 1} />)}
+	</div>
+</SiteLayout>

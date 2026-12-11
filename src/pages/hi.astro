@@ -1,0 +1,101 @@
+---
+import Clock from "@components/site/clock.astro";
+import { AUTHOR_EMAIL, AUTHOR_IMAGE, socialLinks } from "@data/index";
+import CardLayout from "@layouts/card-layout.astro";
+
+const url = (label: string) =>
+	socialLinks.find((link) => link.label === label)?.url ?? "/";
+
+const mailto = `mailto:${AUTHOR_EMAIL}?subject=${encodeURIComponent(
+	"Hi Sanjay, we just met",
+)}`;
+
+// everything else is a quiet list, the way the sidebar reads on the main site
+const rows = [
+	{ label: "Email", meta: AUTHOR_EMAIL, href: mailto },
+	{
+		label: "LinkedIn",
+		meta: "/in/sanjay-s-61a344217",
+		href: url("linkedin"),
+		me: true,
+	},
+	{ label: "X", meta: "@san_jayy22", href: url("@x"), me: true },
+	{ label: "GitHub", meta: "sanjayy-22", href: url("github"), me: true },
+];
+
+const button =
+	"flex h-14 items-center justify-center gap-2.5 rounded-full transition-[transform,background-color] active:scale-[0.98]";
+---
+
+<CardLayout
+	title='Sanjay S, contact'
+	description='Message Sanjay S by email, save the contact, or connect on LinkedIn, X or GitHub.'
+	noindex={true}>
+	<header class='pt-6'>
+		<img
+			src={AUTHOR_IMAGE}
+			alt='Sanjay S'
+			width='72'
+			height='72'
+			fetchpriority='high'
+			class='size-[72px] rounded-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10'
+		/>
+		<h1 class='mt-6 text-[clamp(36px,10vw,44px)] leading-[1.05] font-medium tracking-[-0.035em] text-balance'>
+			Sanjay S
+		</h1>
+		<p class='dim mt-2'>AI engineer</p>
+		<p class='mt-6'>Good to meet you. Save my contact or just say hi.</p>
+	</header>
+
+	<div class='mt-8 flex flex-col gap-3'>
+		<a
+			href={mailto}
+			class={`${button} bg-(--color-text) text-(--color-bg) hover:opacity-90`}>
+			<svg aria-hidden='true' viewBox='0 0 24 24' class='size-5 shrink-0' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+				<rect x='2' y='4' width='20' height='16' rx='2' />
+				<path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7' />
+			</svg>
+			Message me
+		</a>
+		<a
+			href='/sanjay.vcf'
+			class={`${button} shadow-(--ds-shadow-border) hover:bg-(--color-bg-subtle) hover:shadow-(--ds-shadow-border-hover)`}>
+			<svg aria-hidden='true' viewBox='0 0 24 24' class='size-5 shrink-0' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+				<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
+				<circle cx='9' cy='7' r='4' />
+				<path d='M19 8v6' />
+				<path d='M22 11h-6' />
+			</svg>
+			Save contact
+		</a>
+	</div>
+
+	<ul class='mt-10 border-t border-(--ds-gray-200)'>
+		{
+			rows.map((row) => (
+				<li class='border-b border-(--ds-gray-200)'>
+					<a
+						href={row.href}
+						target={row.me ? '_blank' : undefined}
+						rel={row.me ? 'me noopener noreferrer' : undefined}
+						class='row group flex items-center gap-4 py-4'>
+						<span class='mr-auto'>{row.label}</span>
+						<span class='dim truncate transition-colors group-hover:text-(--color-text-secondary)'>{row.meta}</span>
+						<span aria-hidden='true' class='dim transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'>↗</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+
+	<footer class='mt-auto flex justify-between gap-4 pt-12'>
+		<p>
+			<span class='dim'>More about me</span><br />
+			<a class='link' href='/'>Home</a>
+		</p>
+		<p class='text-right'>
+			<span class='dim'>India</span><br />
+			<Clock />
+		</p>
+	</footer>
+</CardLayout>

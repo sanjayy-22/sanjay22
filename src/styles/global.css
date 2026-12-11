@@ -1,0 +1,407 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+@plugin "@tailwindcss/typography";
+
+/* ——— @font-face — Uncut Sans ——— */
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('/fonts/uncut/woff2/UncutSans-Regular.woff2') format('woff2'),
+       url('/fonts/uncut/woff/UncutSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('/fonts/uncut/woff2/UncutSans-Medium.woff2') format('woff2'),
+       url('/fonts/uncut/woff/UncutSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('/fonts/uncut/woff2/UncutSans-Semibold.woff2') format('woff2'),
+       url('/fonts/uncut/woff/UncutSans-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('/fonts/uncut/woff2/UncutSans-Bold.woff2') format('woff2'),
+       url('/fonts/uncut/woff/UncutSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+
+  /* ——— typography tokens ——— */
+  :root {
+    color-scheme: light;
+    --font-body: 'Uncut Sans', sans-serif;
+
+    /* font weights */
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* font sizes */
+    --fs-xs: 0.75rem;     /* 12px — metadata, timestamps */
+    --fs-sm: 0.875rem;    /* 14px — secondary text, labels */
+    --fs-base: 1rem;      /* 16px — body */
+    --fs-lg: 1.125rem;    /* 18px — large body, descriptions */
+    --fs-xl: 1.25rem;     /* 20px — subheadings */
+    --fs-2xl: 1.5rem;     /* 24px — card titles */
+    --fs-4xl: 2.25rem;    /* 36px — page headings (mobile) */
+    --fs-5xl: 3rem;       /* 48px — page headings (tablet) */
+    --fs-7xl: 4.5rem;     /* 72px — page headings (desktop) */
+
+    /* tracking */
+    --tracking-tight: -0.025em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.05em;
+
+    /* leading */
+    --leading-tight: 1.1;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+
+    /* ——— geist / vercel ds tokens ——— */
+    --ds-background-100: #ffffff;
+    --ds-background-200: #fafafa;
+    --ds-gray-100: #f2f2f2;
+    --ds-gray-200: #ebebeb;
+    --ds-gray-300: #e8e8e8;
+    --ds-gray-400: #e5e5e5;
+    --ds-gray-500: #d4d4d4;
+    --ds-gray-600: #a3a3a3;
+    --ds-gray-700: #8f8f8f;
+    --ds-gray-800: #7d7d7d;
+    --ds-gray-900: #666666;
+    --ds-gray-1000: #171717;
+    --ds-shadow-border:
+      0 0 0 1px oklch(0 0 0 / 0.06),
+      0 1px 2px -1px oklch(0 0 0 / 0.06),
+      0 2px 4px 0 oklch(0 0 0 / 0.04);
+    --ds-shadow-border-hover:
+      0 0 0 1px oklch(0 0 0 / 0.08),
+      0 1px 2px -1px oklch(0 0 0 / 0.08),
+      0 2px 4px 0 oklch(0 0 0 / 0.06);
+
+    /* ——— color tokens — light ——— */
+    --color-bg: var(--ds-background-100);
+    --color-bg-subtle: var(--ds-background-200);
+    --color-bg-muted: var(--ds-gray-100);
+
+    --color-text: var(--ds-gray-1000);
+    --color-text-secondary: var(--ds-gray-900);
+    --color-text-muted: var(--ds-gray-700);
+    --color-text-body: var(--ds-gray-1000);
+
+    --color-border: var(--ds-gray-400);
+    --color-border-strong: var(--ds-gray-500);
+
+    /* accent — per section */
+    --color-accent-writing: #f97316;       /* orange-500 */
+    --color-accent-writing-bg: #fff7ed;    /* orange-50 */
+    --color-accent-thoughts: #ef4444;      /* red-500 */
+    --color-accent-thoughts-bg: #fef2f2;   /* red-50 */
+    /* category colors */
+    --color-cat-ai: #fde047;          /* yellow-300 */
+    --color-cat-design: #bef264;      /* lime-300 */
+    --color-cat-product: #86efac;     /* green-300 */
+    --color-cat-engineering: #d8b4fe; /* purple-300 */
+    --color-cat-productivity: #f9a8d4;/* pink-300 */
+    --color-cat-learning: #93c5fd;    /* blue-300 */
+    --color-cat-opensource: #fb923c;   /* orange-400 */
+    --color-cat-thoughts: #f87171;    /* red-400 */
+    --color-cat-work: #5eead4;        /* teal-300 */
+  }
+
+  .dark {
+    color-scheme: dark;
+    --ds-background-100: #000000;
+    --ds-background-200: #0a0a0a;
+    --ds-gray-100: #1a1a1a;
+    --ds-gray-200: #1f1f1f;
+    --ds-gray-300: #292929;
+    --ds-gray-400: #333333;
+    --ds-gray-500: #454545;
+    --ds-gray-600: #878787;
+    --ds-gray-700: #8f8f8f;
+    --ds-gray-800: #7d7d7d;
+    --ds-gray-900: #a1a1a1;
+    --ds-gray-1000: #ededed;
+    --ds-shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+    --ds-shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+
+    --color-bg: var(--ds-background-100);
+    --color-bg-subtle: var(--ds-background-200);
+    --color-bg-muted: var(--ds-gray-100);
+
+    --color-text: var(--ds-gray-1000);
+    --color-text-secondary: var(--ds-gray-900);
+    --color-text-muted: var(--ds-gray-700);
+    --color-text-body: var(--ds-gray-1000);
+
+    --color-border: var(--ds-gray-400);
+    --color-border-strong: var(--ds-gray-500);
+
+    --color-accent-writing: #fb923c;       /* orange-400 */
+    --color-accent-writing-bg: #431407;    /* orange-950 */
+    --color-accent-thoughts: #f87171;      /* red-400 */
+    --color-accent-thoughts-bg: #450a0a;   /* red-950 */
+  }
+
+  /* ——— base styles ——— */
+  html {
+    @apply scroll-smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+    @apply lowercase;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  .type-page-title {
+    font-size: var(--fs-4xl);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--fw-medium);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .type-section {
+    font-size: var(--fs-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--fw-medium);
+    text-wrap: balance;
+  }
+
+  .type-lede {
+    font-size: var(--fs-base);
+    line-height: var(--leading-relaxed);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-body);
+    text-wrap: pretty;
+  }
+
+  .type-body {
+    font-size: var(--fs-base);
+    line-height: var(--leading-relaxed);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-body);
+  }
+
+  .type-meta {
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .type-page-title {
+      font-size: var(--fs-5xl);
+    }
+
+    .type-section {
+      font-size: var(--fs-4xl);
+    }
+
+    .type-lede,
+    .type-body {
+      font-size: var(--fs-lg);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-page-title {
+      font-size: var(--fs-7xl);
+    }
+  }
+
+  /* same surface as the agent card */
+  :is(.prose, .deck) pre.astro-code {
+    margin: 1.5rem 0;
+    padding: 24px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--ds-background-200) !important;
+    color: var(--ds-gray-1000) !important;
+    box-shadow: var(--ds-shadow-border);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :is(.prose, .deck) pre.astro-code code {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-weight: 400;
+    background: transparent !important;
+  }
+
+  html:not(.dark) :is(.prose, .deck) pre.astro-code span {
+    color: var(--shiki-light);
+    background-color: transparent !important;
+  }
+
+  html.dark :is(.prose, .deck) pre.astro-code span {
+    color: var(--shiki-dark);
+    background-color: transparent !important;
+  }
+
+  :is(.prose, .deck) pre.astro-code[data-language="text"] span {
+    color: var(--ds-gray-1000) !important;
+  }
+
+  /* ondine mermaid diagrams — same surface as code blocks */
+  :is(.prose, .deck) .ondine-diagram {
+    margin: 1.5rem 0;
+    padding: 20px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--ds-background-200);
+    box-shadow: var(--ds-shadow-border);
+    display: flex;
+    justify-content: center;
+    --ondine-bg: var(--ds-background-200);
+    --ondine-fg: var(--ds-gray-1000);
+    --ondine-muted: var(--ds-gray-900);
+    --ondine-line: var(--ds-gray-700);
+    --ondine-surface: var(--ds-background-100);
+    --ondine-surface-alt: var(--ds-gray-100);
+    --ondine-border: var(--ds-gray-500);
+    --ondine-accent: var(--color-accent-writing);
+    --ondine-stroke: 1.5px;
+    --ondine-radius: 6px;
+  }
+
+  :is(.prose, .deck) .ondine-diagram svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* reusable light/dark node colors for ondine flowcharts (use :::blue, :::green, :::red, :::purple, :::amber, :::red-dashed) */
+  :is(.prose, .deck) .ondine-diagram .ondine-node.blue :is(rect, path, polygon, circle, ellipse) {
+    fill: #eff6ff;
+    stroke: #3b82f6;
+  }
+  :is(.prose, .deck) .ondine-diagram .ondine-node.blue :is(.ondine-label, tspan) {
+    fill: #1d4ed8;
+  }
+
+  :is(.prose, .deck) .ondine-diagram .ondine-node.green :is(rect, path, polygon, circle, ellipse) {
+    fill: #f0fdf4;
+    stroke: #22c55e;
+  }
+  :is(.prose, .deck) .ondine-diagram .ondine-node.green :is(.ondine-label, tspan) {
+    fill: #15803d;
+  }
+
+  :is(.prose, .deck) .ondine-diagram .ondine-node.red :is(rect, path, polygon, circle, ellipse),
+  :is(.prose, .deck) .ondine-diagram .ondine-node.red-dashed :is(rect, path, polygon, circle, ellipse) {
+    fill: #fef2f2;
+    stroke: #ef4444;
+  }
+  :is(.prose, .deck) .ondine-diagram .ondine-node.red :is(.ondine-label, tspan),
+  :is(.prose, .deck) .ondine-diagram .ondine-node.red-dashed :is(.ondine-label, tspan) {
+    fill: #b91c1c;
+  }
+
+  :is(.prose, .deck) .ondine-diagram .ondine-node.red-dashed :is(rect, path, polygon, circle, ellipse),
+  :is(.prose, .deck) .ondine-diagram .ondine-node.dashed :is(rect, path, polygon, circle, ellipse) {
+    stroke-dasharray: 5 4;
+  }
+
+  :is(.prose, .deck) .ondine-diagram .ondine-node.purple :is(rect, path, polygon, circle, ellipse) {
+    fill: #faf5ff;
+    stroke: #a855f7;
+  }
+  :is(.prose, .deck) .ondine-diagram .ondine-node.purple :is(.ondine-label, tspan) {
+    fill: #7e22ce;
+  }
+
+  :is(.prose, .deck) .ondine-diagram .ondine-node.amber :is(rect, path, polygon, circle, ellipse) {
+    fill: #fff7ed;
+    stroke: #f97316;
+  }
+  :is(.prose, .deck) .ondine-diagram .ondine-node.amber :is(.ondine-label, tspan) {
+    fill: #c2410c;
+  }
+
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.blue :is(rect, path, polygon, circle, ellipse) {
+    fill: #172554;
+    stroke: #60a5fa;
+  }
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.blue :is(.ondine-label, tspan) {
+    fill: #bfdbfe;
+  }
+
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.green :is(rect, path, polygon, circle, ellipse) {
+    fill: #052e16;
+    stroke: #4ade80;
+  }
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.green :is(.ondine-label, tspan) {
+    fill: #bbf7d0;
+  }
+
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.red :is(rect, path, polygon, circle, ellipse),
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.red-dashed :is(rect, path, polygon, circle, ellipse) {
+    fill: #450a0a;
+    stroke: #f87171;
+  }
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.red :is(.ondine-label, tspan),
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.red-dashed :is(.ondine-label, tspan) {
+    fill: #fecaca;
+  }
+
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.purple :is(rect, path, polygon, circle, ellipse) {
+    fill: #3b0764;
+    stroke: #c084fc;
+  }
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.purple :is(.ondine-label, tspan) {
+    fill: #e9d5ff;
+  }
+
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.amber :is(rect, path, polygon, circle, ellipse) {
+    fill: #431407;
+    stroke: #fb923c;
+  }
+  .dark :is(.prose, .deck) .ondine-diagram .ondine-node.amber :is(.ondine-label, tspan) {
+    fill: #fed7aa;
+  }
+}

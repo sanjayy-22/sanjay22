@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import FormattedDate from "@components/misc/formatted-date.astro";
+import SiteLayout from "@layouts/site-layout.astro";
+
+const writings = (await getCollection("writing")).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<SiteLayout
+	title='writings'
+	description='essays by sanjay s on ai, machine learning, 3d interfaces and accessibility.'
+	section='writings'>
+	<h1 class='sr-only'>Writing</h1>
+	<div class='mx-auto grid w-full max-w-[806px]'>
+		{writings.length === 0 ? (
+			<p class='dim'>No writings yet. New notes land here as I publish them.</p>
+		) : (
+			writings.map((writing) => (
+				<a
+					href={`/${writing.id}`}
+					class='group grid grid-cols-[1fr_auto] gap-6 border-t border-(--ds-gray-100) py-3.5 first:border-t-0 first:pt-0'>
+					<span class='transition-colors group-hover:text-(--color-text-secondary)'>{writing.data.title}</span>
+					<span class='dim'><FormattedDate date={writing.data.pubDate.toString()} /></span>
+				</a>
+			))
+		)}
+	</div>
+</SiteLayout>

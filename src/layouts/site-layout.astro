@@ -1,0 +1,146 @@
+---
+import { CommandPalette, Haptics } from "@components/misc";
+// biome-ignore lint/style/useImportType: also rendered in the template
+import { BaseHead } from "@components/seo";
+import Clock from "@components/site/clock.astro";
+import Scrim from "@components/site/scrim.astro";
+import { AUTHOR_EMAIL, products, socialLinks } from "@data/index";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof BaseHead> & {
+	section?: "writings" | "thoughts" | "talks";
+};
+
+const { section, ...head } = Astro.props;
+
+const sections = [
+	{ id: "writings", label: "Writing" },
+	{ id: "thoughts", label: "Thoughts" },
+];
+const elsewhere = socialLinks.filter((link) => link.me);
+// on phones the intro only shows on the home page, so sections open on their content
+const isHome = !section;
+---
+
+<!doctype html>
+<html lang='en'>
+	<head>
+		<BaseHead {...head} />
+	</head>
+
+	<body class='site'>
+		<aside class='contents lg:flex lg:flex-col lg:sticky lg:self-start lg:top-(--pad) lg:h-[calc(100dvh_-_2*var(--pad))]'>
+			<header class='order-1 flex justify-between'>
+				<p>
+					<a href='/'>Sanjay S</a><br />
+					<span class='dim'>AI Engineer<span class='mx-[.45em]'>·</span><Clock /></span>
+				</p>
+				<p class='text-right'>
+					<a class='link' href={`mailto:${AUTHOR_EMAIL}`}>Say hi</a><br />
+					<a class='link dim' href='https://www.linkedin.com/in/sanjay-s-61a344217/' target='_blank' rel='noopener'>LinkedIn</a>
+				</p>
+			</header>
+
+			<div class='order-2 -mt-[22px] max-w-[375px] space-y-[22px] lg:mt-[76px]'>
+				<p class:list={[!isHome && 'max-lg:hidden']}>AI engineer, living inside a neuron for ML right now.</p>
+				<p class:list={['dim', !isHome && 'max-lg:hidden']}>I build machine learning into interfaces people can actually use. Mostly where AI meets 3D and accessibility.</p>
+				<p class:list={[!isHome && 'max-lg:hidden']}>
+					So far:<br />
+					{products.map(({ name, url }, i) => (
+						<span>
+							{i > 0 && <span class='dim'>{i === products.length - 1 ? ' & ' : ', '}</span>}
+							<a class='link dim' href={url} target='_blank' rel='noopener'>{name}</a>
+						</span>
+					))}
+				</p>
+				<p>
+					<span class:list={[!isHome && 'max-lg:hidden']}>I also write about what I learn.<br /></span>
+					{sections.map(({ id, label }, i) => (
+						<span>
+							{i > 0 && <br class='max-lg:hidden' />}
+							{i > 0 && <span class='dim mx-[.45em] lg:hidden'>·</span>}
+							<a class='link dim' href={`/${id}`} aria-current={section === id ? 'page' : undefined}>{label}</a>
+						</span>
+					))}
+				</p>
+			</div>
+
+			<p class='order-4 lg:mt-auto lg:pt-16'>
+				Elsewhere.
+				{elsewhere.map((link) => (
+					<><br /><a class='link dim' href={link.url} target='_blank' rel='me noopener'>{link.name}</a></>
+				))}
+			</p>
+		</aside>
+
+		<main class='order-3'>
+			<slot />
+		</main>
+
+		<Scrim />
+		<CommandPalette />
+		<Haptics />
+	</body>
+</html>
+
+<style is:global>
+	.site {
+		--pad: 24px;
+		--aside: 100%;
+		--gap: 48px;
+		display: grid;
+		gap: var(--gap);
+		padding: var(--pad) var(--pad) 64px;
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.55;
+		letter-spacing: -0.005em;
+		text-transform: none;
+	}
+
+	@media (min-width: 1024px) {
+		.site {
+			--pad: 64px;
+			--aside: 388px;
+			--gap: 82px;
+			grid-template-columns: var(--aside) 1fr;
+		}
+	}
+
+	/* grid items default to min-width auto, so one wide table or image
+	   would stretch the whole column past the screen */
+	.site > main {
+		min-width: 0;
+	}
+
+	.site .dim {
+		color: var(--color-text-muted);
+		transition: color 0.2s;
+	}
+
+	.site a.dim:hover,
+	.site a[aria-current] {
+		color: var(--color-text);
+	}
+
+	/* sidebar links sit in prose, so they need more than colour to read as links.
+	   a darker grey than the plain notes, plus a thin pencil underline that
+	   also shows on phones where there is no hover */
+	.site a.link.dim {
+		color: var(--color-text-secondary);
+	}
+
+	.site a.link {
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.24em;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		transition: color 0.2s, text-decoration-color 0.2s;
+	}
+
+	.site a.link:hover,
+	.site a.link[aria-current] {
+		color: var(--color-text);
+		text-decoration-color: currentColor;
+	}
+</style>

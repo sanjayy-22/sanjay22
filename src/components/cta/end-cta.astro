@@ -1,0 +1,107 @@
+---
+interface Props {
+	title: string;
+	cta_label: string;
+	// kept so existing posts keep working, the card now follows the site palette
+	bg_colour?: string;
+	xHandle?: string;
+	link?: string;
+}
+
+const { title, cta_label, link }: Props = Astro.props;
+
+const href = link || "https://www.linkedin.com/in/sanjay-s-61a344217/";
+const mailto =
+	"mailto:sanjai462004@gmail.com?subject=Let's%20Build%20Something&body=Hi%20Sanjay%2C%0A%0AI%20came%20across%20your%20projects%20and%20would%20love%20to%20talk%20about%20working%20together.%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D";
+---
+
+<aside class='cta not-prose'>
+	<p class='cta-title'>{title}</p>
+
+	<div class='cta-actions'>
+		<a
+			class='cta-primary'
+			href={href}
+			target='_blank'
+			rel='noopener'
+			data-umami-event={link ? `cta-custom-link-${cta_label}` : 'cta-schedule-meeting'}>
+			{cta_label}
+			<span aria-hidden='true'>↗</span>
+		</a>
+
+		{
+			!link && (
+				<a class='cta-secondary' href={mailto} data-umami-event='cta-email-me'>
+					Or email me
+				</a>
+			)
+		}
+	</div>
+</aside>
+
+<style>
+	.cta {
+		margin: 40px 0;
+		padding: 20px;
+		border-radius: 12px;
+		background: var(--ds-background-200);
+		box-shadow: var(--ds-shadow-border);
+	}
+
+	.cta-title {
+		margin: 0;
+		color: var(--color-text);
+		font-weight: 500;
+		text-wrap: pretty;
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 16px;
+		margin-top: 16px;
+	}
+
+	.cta-primary {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		max-width: 100%;
+		padding: 7px 14px;
+		border-radius: 999px;
+		background: var(--color-text);
+		color: var(--color-bg);
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.4;
+		text-decoration: none;
+		transition: opacity 0.2s;
+	}
+
+	.cta-primary:hover {
+		opacity: 0.85;
+	}
+
+	.cta-primary span {
+		color: var(--ds-gray-600);
+	}
+
+	.cta-secondary {
+		color: var(--color-text-muted);
+		font-size: 14px;
+		font-weight: 500;
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	.cta-secondary:hover {
+		color: var(--color-text);
+	}
+
+	@media (min-width: 640px) {
+		.cta {
+			padding: 24px;
+		}
+	}
+</style>
